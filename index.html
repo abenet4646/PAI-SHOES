@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAI SHOES | Step Into Icon Status. Without the Markup.</title>
+    
+    <!-- Google Fonts: Space Grotesk (Headings) & Inter (Body/UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Three.js for 3D Interactive Sneaker Showcase -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#F8F9FA',
+                        obsidian: '#121212',
+                        cobalt: '#2563EB',
+                        volt: '#84CC16',
+                        coral: '#EF4444',
+                    },
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'street': '8px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Street-Luxe Styles & Animations */
+        body {
+            background-color: #F8F9FA;
+            color: #121212;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.03em;
+        }
+
+        /* 3D Canvas Container */
+        #hero-3d-container {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            cursor: grab;
+            touch-action: pan-y;
+        }
+        #hero-3d-container:active {
+            cursor: grabbing;
+        }
+
+        /* Product Card Hover Swap & Elevation */
+        .product-card {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -10px rgba(18, 18, 18, 0.08);
+        }
+        .product-img-secondary {
+            opacity: 0;
+            transform: scale(1.04);
+            transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card:hover .product-img-secondary {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Custom Scrollbar for Horizontal Filter */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle Ambient Grid Pattern */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(18, 18, 18, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Floating Badge Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cobalt selection:text-white">
+
+    <!-- =====================================================================
+         SECTION 1: TOP ANNOUNCEMENT BAR
+         ===================================================================== -->
+    <div class="bg-obsidian text-white text-xs sm:text-sm py-2.5 px-4 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center">
+            <div class="flex items-center gap-2 font-medium tracking-wide">
+                <span class="inline-block w-2 h-2 rounded-full bg-volt animate-pulse"></span>
+                <span>ፓይ ጫማ ለሁሉም ሚስማማ&nbsp;|&nbsp; Fast Local Delivery &nbsp;|&nbsp; Easy Size Exchanges</span>
+            </div>
+            <div class="hidden md:flex items-center gap-4 text-gray-300 text-xs">
+                <a href="tel:0923202438" class="hover:text-volt transition-colors flex items-center gap-1">
+                    <p><a href="https://www.tiktok.com/@pai_chama">OUR TIKTOK</a></p>.
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-volt"></i> 0938583866
+                </a>
+                <span>•</span>
+                <span class="flex items-center gap-1">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cobalt"></i> ድሬዳዋ 
+ታይዋን ገበያ ማዕከል
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SECTION 2: STICKY NAVIGATION HEADER
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-gray-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3.5 gap-4">
+                
+                <!-- Mobile Menu Button & Brand Logo -->
+                <div class="flex items-center gap-3">
+                    <button id="mobile-menu-btn" aria-label="Open Menu" class="lg:hidden p-2 rounded-street text-obsidian hover:bg-gray-200/70 transition">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                    <a href="#" class="logo6">
+                <img width="100" height="40" src="logo9.jpg">
+                <span class="logo-text">PAI SHOES<span></span></span>
+            </a>
+                        </div>
+                <!-- Core Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-gray-700">
+                    <a href="#trending" class="text-obsidian hover:text-cobalt transition-colors">Shop All</a>
+                    <a href="#trending" onclick="filterByCategory('Streetwear Classics')" class="hover:text-cobalt transition-colors">Men</a>
+                    <a href="#trending" onclick="filterByCategory('Everyday Casual')" class="hover:text-cobalt transition-colors">Women</a>
+                    <a href="#trending" onclick="filterByCategory('Running & Sport')" class="hover:text-cobalt transition-colors">New Arrivals</a>
+                    <a href="#trending" onclick="filterByCategory('Deals')" class="inline-flex items-center gap-1.5 text-coral hover:opacity-80 transition-opacity font-bold">
+                        <i data-lucide="flame" class="w-4 h-4 fill-coral"></i> Deals
+                    </a>
+                </nav>
+
+                <!-- Live Search Bar & Action Icons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Live Search Input -->
+                    <div class="relative hidden sm:block w-48 md:w-64">
+                        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="live-search-input"
+                            placeholder="Search Nike, Adidas, Jordans..." 
+                            class="w-full pl-9 pr-3 py-2 text-sm bg-white border border-gray-200 rounded-street focus:outline-none focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 transition"
+                        >
+                    </div>
+
+                    <!-- Mobile Search Toggle -->
+                    <button id="mobile-search-toggle" aria-label="Search" class="sm:hidden p-2.5 rounded-street text-obsidian hover:bg-gray-200/70 transition">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Wishlist Button -->
+                    <button onclick="showToast('Saved to your Wishlist!')" aria-label="Wishlist" class="relative p-2.5 rounded-street text-obsidian hover:bg-gray-200/70 transition">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                        <span id="wishlist-badge" class="hidden absolute top-1.5 right-1.5 w-2 h-2 bg-coral rounded-full"></span>
+                    </button>
+
+                    <!-- Cart Drawer Trigger -->
+                    <button id="cart-btn" aria-label="Shopping Cart" class="relative flex items-center gap-2 bg-obsidian hover:bg-cobalt text-white px-3.5 py-2.5 rounded-street text-sm font-semibold transition-colors shadow-sm">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">Bag</span>
+                        <span id="cart-count" class="bg-volt text-obsidian text-xs font-extrabold px-1.5 py-0.5 rounded-[4px] leading-none">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar (Expandable) -->
+            <div id="mobile-search-bar" class="hidden pb-3 sm:hidden">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="mobile-search-input"
+                        placeholder="Search brand shoes, sizes..." 
+                        class="w-full pl-9 pr-4 py-2.5 text-sm bg-white border border-gray-200 rounded-street focus:outline-none focus:border-cobalt"
+                    >
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#trending" class="block py-2.5 px-3 rounded-street font-semibold text-obsidian hover:bg-alabaster">Shop All</a>
+            <a href="#trending" onclick="filterByCategory('Streetwear Classics')" class="block py-2.5 px-3 rounded-street font-semibold text-gray-700 hover:bg-alabaster">Men</a>
+            <a href="#trending" onclick="filterByCategory('Everyday Casual')" class="block py-2.5 px-3 rounded-street font-semibold text-gray-700 hover:bg-alabaster">Women</a>
+            <a href="#trending" onclick="filterByCategory('Running & Sport')" class="block py-2.5 px-3 rounded-street font-semibold text-gray-700 hover:bg-alabaster">New Arrivals</a>
+            <a href="#trending" onclick="filterByCategory('Deals')" class="block py-2.5 px-3 rounded-street font-bold text-coral bg-coral/5">🔥 Hot Deals</a>
+            <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 px-3">
+                <span>📍 ፓይ ጫማ ለሁሉም ሚስማማ</span>
+                <a href="tel:0938583866" class="font-bold text-cobalt">0938583866</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         SECTION 3: HERO BANNER WITH INTERACTIVE 3D SNEAKER SHOWCASE
+         ===================================================================== -->
+    <section class="relative overflow-hidden bg-alabaster bg-grid-pattern border-b border-gray-200/80">
+        <!-- Ambient Gradient Glows -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-cobalt/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-80 h-80 bg-volt/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                
+                <!-- Left Column: High-Impact Street-Luxe Copy & Dual CTAs -->
+                <div class="lg:col-span-6 space-y-6 z-10">
+                    <div class="inline-flex items-center gap-2 bg-white border border-gray-200 px-3.5 py-1.5 rounded-street shadow-xs">
+                        <span class="px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider bg-volt text-obsidian rounded-[4px]">NEW DROP</span>
+                        <span class="text-xs sm:text-sm font-semibold text-gray-700">Dire Dawa's #1 Brand Footwear Destination</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[62px] text-obsidian leading-[1.05]">
+                        WELL COME TO PAI SHOES. <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cobalt to-blue-500">Without the Markup.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-600 max-w-xl leading-relaxed">
+                        Curated authentic-grade brand sneakers, daily runners, and heritage leather classics. Direct sourcing means unbeatable suitable prices—verified for comfort and craftsmanship before every pair ships.
+                    </p>
+
+                    <!-- Dual CTAs -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                        <a href="#trending" class="inline-flex items-center justify-center gap-2.5 bg-cobalt hover:bg-blue-700 text-white font-display font-bold text-base px-7 py-4 rounded-street shadow-lg shadow-cobalt/25 transition-all hover:-translate-y-0.5">
+                            <span>Shop New Arrivals</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#trending" onclick="filterByCategory('Deals')" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-obsidian text-obsidian hover:text-white border-2 border-obsidian font-display font-bold text-base px-7 py-4 rounded-street transition-all">
+                            <i data-lucide="tag" class="w-4 h-4 text-coral"></i>
+                            <span>Explore Deals</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Micro-Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-gray-200/80 max-w-lg">
+                        <div>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-obsidian">100%</p>
+                            <p class="text-xs text-gray-500 font-medium">Quality Inspected</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-cobalt">Up to 35%</p>
+                            <p class="text-xs text-gray-500 font-medium">Below Retail Price</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-obsidian">24-48h</p>
+                            <p class="text-xs text-gray-500 font-medium">Fast Dispatch</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive 3D Sneaker Showcase -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative w-full h-[380px] sm:h-[460px] lg:h-[510px] bg-gradient-to-br from-white via-gray-100 to-gray-200/70 rounded-2xl border border-gray-200/90 shadow-xl overflow-hidden">
+                        
+                        <!-- 3D Three.js Canvas Mount -->
+                        <div id="hero-3d-container"></div>
+
+                        <!-- Top Left 3D Interactive Indicator -->
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md border border-gray-200 px-3 py-1.5 rounded-street flex items-center gap-2 shadow-xs pointer-events-none">
+                            <i data-lucide="rotate-3d" class="w-4 h-4 text-cobalt animate-spin" style="animation-duration: 8s;"></i>
+                            <span class="text-xs font-bold text-obsidian">3D Interactive • Drag to Rotate</span>
+                        </div>
+
+                        <!-- Colorway Switcher Pills for 3D Sneaker -->
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md border border-gray-200 p-1.5 rounded-street flex items-center gap-1.5 shadow-xs z-10">
+                            <button onclick="setSneakerColorway('cobalt')" title="Electric Cobalt" class="w-6 h-6 rounded-[4px] bg-cobalt ring-2 ring-offset-1 ring-obsidian transition-transform hover:scale-110"></button>
+                            <button onclick="setSneakerColorway('volt')" title="Street Volt" class="w-6 h-6 rounded-[4px] bg-volt transition-transform hover:scale-110"></button>
+                            <button onclick="setSneakerColorway('coral')" title="Crimson Coral" class="w-6 h-6 rounded-[4px] bg-coral transition-transform hover:scale-110"></button>
+                            <button onclick="setSneakerColorway('obsidian')" title="Triple Obsidian" class="w-6 h-6 rounded-[4px] bg-obsidian transition-transform hover:scale-110"></button>
+                        </div>
+
+                        <!-- Bottom Floating Product Spotlight Card -->
+                        <div class="animate-float absolute bottom-4 left-4 right-4 sm:right-auto sm:w-80 bg-obsidian/95 backdrop-blur-md text-white p-4 rounded-street border border-white/10 shadow-2xl flex items-center justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider bg-coral text-white px-1.5 py-0.5 rounded-[4px]">SAVE 28%</span>
+                                    <span class="text-xs text-gray-400">Featured Edition</span>
+                                </div>
+                                <h3 class="font-display font-bold text-base mt-1">PAIAeroCourt Low '26</h3>
+                                <div class="flex items-baseline gap-2 mt-0.5">
+                                    <span class="font-display font-extrabold text-volt text-lg">3,450 ETB</span>
+                                    <span class="text-xs text-gray-400 line-through">4,800 ETB</span>
+                                </div>
+                            </div>
+                            <button onclick="addFeaturedToCart()" class="bg-cobalt hover:bg-blue-500 text-white p-3 rounded-street transition-colors shrink-0" title="Add Featured Shoe">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: BRAND & CATEGORY QUICK-FILTERS
+         ===================================================================== -->
+    <section class="py-10 bg-white border-b border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-obsidian">Shop by Style & Vibe</h2>
+                    <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Tap a category to filter the collection instantly</p>
+                </div>
+                <button onclick="filterByCategory('All')" class="text-xs sm:text-sm font-bold text-cobalt hover:underline flex items-center gap-1">
+                    Reset Filter <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+
+            <!-- Horizontal Scroll / Responsive Grid of Category Tiles -->
+            <div class="flex lg:grid lg:grid-cols-5 gap-3.5 overflow-x-auto no-scrollbar pb-2">
+                
+                <button onclick="filterByCategory('All')" data-cat="All" class="cat-tile active-cat shrink-0 w-44 lg:w-auto text-left p-4 rounded-street border-2 border-obsidian bg-obsidian text-white transition-all group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="p-2 rounded-[6px] bg-white/10 text-volt"><i data-lucide="layers" class="w-5 h-5"></i></span>
+                        <span class="text-xs font-bold opacity-75">08 Pairs</span>
+                    </div>
+                    <p class="font-display font-bold text-base">All Kicks</p>
+                    <p class="text-xs text-gray-300 mt-0.5">Full PAI Catalog</p>
+                </button>
+
+                <button onclick="filterByCategory('Streetwear Classics')" data-cat="Streetwear Classics" class="cat-tile shrink-0 w-44 lg:w-auto text-left p-4 rounded-street border border-gray-200 bg-alabaster hover:border-obsidian transition-all group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="p-2 rounded-[6px] bg-white text-obsidian shadow-2xs group-hover:bg-cobalt group-hover:text-white transition-colors"><i data-lucide="crown" class="w-5 h-5"></i></span>
+                        <span class="text-xs font-semibold text-gray-400">Iconic</span>
+                    </div>
+                    <p class="font-display font-bold text-base text-obsidian">Streetwear Classics</p>
+                    <p class="text-xs text-gray-500 mt-0.5">Dunks, Air & Retro Lows</p>
+                </button>
+
+                <button onclick="filterByCategory('Running & Sport')" data-cat="Running & Sport" class="cat-tile shrink-0 w-44 lg:w-auto text-left p-4 rounded-street border border-gray-200 bg-alabaster hover:border-obsidian transition-all group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="p-2 rounded-[6px] bg-white text-obsidian shadow-2xs group-hover:bg-cobalt group-hover:text-white transition-colors"><i data-lucide="zap" class="w-5 h-5"></i></span>
+                        <span class="text-xs font-semibold text-gray-400">Active</span>
+                    </div>
+                    <p class="font-display font-bold text-base text-obsidian">Running & Sport</p>
+                    <p class="text-xs text-gray-500 mt-0.5">Cushioned Mesh & Boost</p>
+                </button>
+
+                <button onclick="filterByCategory('Everyday Casual')" data-cat="Everyday Casual" class="cat-tile shrink-0 w-44 lg:w-auto text-left p-4 rounded-street border border-gray-200 bg-alabaster hover:border-obsidian transition-all group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="p-2 rounded-[6px] bg-white text-obsidian shadow-2xs group-hover:bg-cobalt group-hover:text-white transition-colors"><i data-lucide="compass" class="w-5 h-5"></i></span>
+                        <span class="text-xs font-semibold text-gray-400">Daily</span>
+                    </div>
+                    <p class="font-display font-bold text-base text-obsidian">Everyday Casual</p>
+                    <p class="text-xs text-gray-500 mt-0.5">Campus & Weekend Fits</p>
+                </button>
+
+                <button onclick="filterByCategory('Formal/Smart')" data-cat="Formal/Smart" class="cat-tile shrink-0 w-44 lg:w-auto text-left p-4 rounded-street border border-gray-200 bg-alabaster hover:border-obsidian transition-all group">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="p-2 rounded-[6px] bg-white text-obsidian shadow-2xs group-hover:bg-cobalt group-hover:text-white transition-colors"><i data-lucide="briefcase" class="w-5 h-5"></i></span>
+                        <span class="text-xs font-semibold text-amber-700">Brana Craft</span>
+                    </div>
+                    <p class="font-display font-bold text-base text-obsidian">Formal / Smart</p>
+                    <p class="text-xs text-gray-500 mt-0.5">Brana Heritage Leather</p>
+                </button>
+
+            </div>
+
+            <!-- Popular Brand Strip -->
+            <div class="mt-7 pt-6 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-gray-400">Featured Brands:</span>
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <button onclick="filterByBrand('Nike')" class="brand-pill px-3.5 py-1.5 rounded-street text-xs font-bold bg-alabaster hover:bg-obsidian hover:text-white border border-gray-200 transition">NIKE</button>
+                    <button onclick="filterByBrand('Adidas')" class="brand-pill px-3.5 py-1.5 rounded-street text-xs font-bold bg-alabaster hover:bg-obsidian hover:text-white border border-gray-200 transition">ADIDAS</button>
+                    <button onclick="filterByBrand('Jordan')" class="brand-pill px-3.5 py-1.5 rounded-street text-xs font-bold bg-alabaster hover:bg-obsidian hover:text-white border border-gray-200 transition">AIR JORDAN</button>
+                    <button onclick="filterByBrand('New Balance')" class="brand-pill px-3.5 py-1.5 rounded-street text-xs font-bold bg-alabaster hover:bg-obsidian hover:text-white border border-gray-200 transition">NEW BALANCE</button>
+                    <button onclick="filterByBrand('Brana Leather')" class="brand-pill px-3.5 py-1.5 rounded-street text-xs font-bold bg-amber-50 text-amber-900 hover:bg-obsidian hover:text-white border border-amber-200 transition">BRANA ORIGIN LEATHER</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: TRENDING / BEST SELLERS GRID (8 TOP-MOVING SHOES)
+         ===================================================================== -->
+    <section id="trending" class="py-14 sm:py-20 bg-alabaster">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header + Active Filter Indicator -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-cobalt font-bold text-xs uppercase tracking-widest mb-2">
+                        <i data-lucide="trending-up" class="w-4 h-4"></i> High-Demand Rotation
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-obsidian">Trending & Best Sellers</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="active-filter-label" class="text-xs sm:text-sm font-semibold bg-white border border-gray-200 px-3.5 py-2 rounded-street text-gray-700">
+                        Showing: <strong class="text-obsidian">All Brand Shoes (8)</strong>
+                    </span>
+                </div>
+            </div>
+
+            <!-- 8-Product Responsive Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Product Cards Dynamically Rendered via JS for live filtering, hover-swap & cart actions -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="empty-search-state" class="hidden text-center py-16 bg-white rounded-street border border-gray-200">
+                <i data-lucide="search-x" class="w-12 h-12 text-gray-400 mx-auto mb-3"></i>
+                <h3 class="font-display font-bold text-xl text-obsidian">No kicks matched your search</h3>
+                <p class="text-sm text-gray-500 mt-1 mb-5">Try searching another brand, model, or reset filters.</p>
+                <button onclick="filterByCategory('All')" class="bg-obsidian text-white font-semibold text-sm px-5 py-2.5 rounded-street hover:bg-cobalt transition">
+                    Show All Shoes
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6: THE "WHY SEYA?" VALUE PROPOSITION BANNER + BRANA ORIGIN
+         ===================================================================== -->
+    <section class="py-16 bg-obsidian text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-volt font-bold text-xs uppercase tracking-[0.2em]">The PAI Standard</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-2">Why Smart Sneakerheads Shop PAI</h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-3">No inflated boutique markups. No guesswork on sizing. Just verified footwear delivered straight to your doorstep.</p>
+            </div>
+
+            <!-- 3-Column Icon Block -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Pillar 1 -->
+                <div class="bg-white/5 border border-white/10 p-7 rounded-street hover:border-volt/50 transition-colors">
+                    <div class="w-12 h-12 rounded-street bg-cobalt/20 border border-cobalt/40 text-cobalt flex items-center justify-center mb-5">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-volt"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2">100% Quality Checked</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Every single pair undergoes a 7-point stitching, sole-bond, and material inspection at our Dire Dawa hub before it reaches your hands.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-white/5 border border-white/10 p-7 rounded-street hover:border-volt/50 transition-colors">
+                    <div class="w-12 h-12 rounded-street bg-volt/20 border border-volt/40 text-volt flex items-center justify-center mb-5">
+                        <i data-lucide="badge-percent" class="w-6 h-6 text-volt"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2">Suitable Prices Always</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Direct supplier partnerships eliminate middleman markups—giving students and young professionals authentic street-luxe style at fair everyday prices.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-white/5 border border-white/10 p-7 rounded-street hover:border-volt/50 transition-colors">
+                    <div class="w-12 h-12 rounded-street bg-coral/20 border border-coral/40 text-coral flex items-center justify-center mb-5">
+                        <i data-lucide="repeat" class="w-6 h-6 text-volt"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2">Hassle-Free Size Swap</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Ordered EU 42 and need EU 43? Enjoy quick, stress-free size exchanges or inspect your pair upon delivery before paying.
+                    </p>
+                </div>
+            </div>
+
+            <!-- The Brana Origin Spotlight Strip -->
+            <div class="mt-10 bg-gradient-to-r from-amber-950/60 via-stone-900 to-stone-900 border border-amber-500/30 rounded-street p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-widest">
+                        <i data-lucide="feather" class="w-4 h-4"></i> The Brana Origin Collection
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white">Preserving Traditional Leather Craftsmanship in a Modern World</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Named after <strong class="text-amber-300">Brana</strong>—Ethiopia's timeless parchment heritage—our smart-casual leather line honors enduring Ethiopian leather artistry fused with contemporary street-ready comfort.
+                    </p>
+                </div>
+                <button onclick="filterByBrand('Brana Leather'); document.getElementById('trending').scrollIntoView({behavior: 'smooth'});" class="shrink-0 bg-amber-400 hover:bg-amber-300 text-obsidian font-display font-bold text-sm px-6 py-3.5 rounded-street transition">
+                    Explore Brana Leather →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7: SOCIAL PROOF & CUSTOMER FIT CHECK GALLERY
+         ===================================================================== -->
+    <section class="py-16 sm:py-20 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-cobalt font-bold text-xs uppercase tracking-widest">Community & Fit Check</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-obsidian mt-1">Worn on the Streets by PAI Fam</h2>
+                </div>
+            </div>
+
+            <!-- 4-Card Social Gallery + Verified 5-Star Reviews -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Fit Check 1 -->
+                <div class="group bg-alabaster rounded-street border border-gray-200 overflow-hidden flex flex-col">
+                    <div class="relative h-64 overflow-hidden bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x600/121212/F8F9FA?text=SEYA+Fit+Check'" alt="Customer Sneaker Fit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-obsidian/80 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-1 rounded-[4px] flex items-center gap-1">
+                            <i data-lucide="check-circle-2" class="w-3 h-3 text-volt"></i> Verified Buyer
+                        </span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-0.5 text-amber-400 mb-2">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-700 italic">"Best sneaker plug in Dire Dawa! Saved over 1,500 ETB compared to other shops and the cushioning feels super legit."</p>
+                        </div>
+                        <p class="text-xs font-bold text-obsidian mt-3 pt-3 border-t border-gray-200">— Dawit M. • Haramaya Univ.</p>
+                    </div>
+                </div>
+
+                <!-- Fit Check 2 -->
+                <div class="group bg-alabaster rounded-street border border-gray-200 overflow-hidden flex flex-col">
+                    <div class="relative h-64 overflow-hidden bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x600/2563EB/FFFFFF?text=SEYA+Street+Style'" alt="Customer Running Shoes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-obsidian/80 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-1 rounded-[4px] flex items-center gap-1">
+                            <i data-lucide="check-circle-2" class="w-3 h-3 text-volt"></i> Verified Buyer
+                        </span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-0.5 text-amber-400 mb-2">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-700 italic">"Ordered via WhatsApp in the morning and got my size 39 delivered same afternoon. Clean box and zero defects."</p>
+                        </div>
+                        <p class="text-xs font-bold text-obsidian mt-3 pt-3 border-t border-gray-200">— Kalkidan T. • Dire Dawa</p>
+                    </div>
+                </div>
+
+                <!-- Fit Check 3 -->
+                <div class="group bg-alabaster rounded-street border border-gray-200 overflow-hidden flex flex-col">
+                    <div class="relative h-64 overflow-hidden bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x600/121212/84CC16?text=SEYA+Daily+Kicks'" alt="Customer Air Force Style" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-obsidian/80 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-1 rounded-[4px] flex items-center gap-1">
+                            <i data-lucide="check-circle-2" class="w-3 h-3 text-volt"></i> Verified Buyer
+                        </span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-0.5 text-amber-400 mb-2">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-700 italic">"Finally a store that doesn't overcharge for clean white lows. Already bought my second pair for campus."</p>
+                        </div>
+                        <p class="text-xs font-bold text-obsidian mt-3 pt-3 border-t border-gray-200">— Yonas B. • Adama</p>
+                    </div>
+                </div>
+
+                <!-- Fit Check 4 -->
+                <div class="group bg-alabaster rounded-street border border-gray-200 overflow-hidden flex flex-col">
+                    <div class="relative h-64 overflow-hidden bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x600/78350F/FFFFFF?text=Brana+Leather'" alt="Brana Leather Craft" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-900/90 text-amber-200 text-[11px] font-bold px-2.5 py-1 rounded-[4px]">
+                            Brana Origin
+                        </span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-0.5 text-amber-400 mb-2">
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-700 italic">"The Brana Origin leather loafers are pure class for office days. Rich leather grain and super comfortable sole."</p>
+                        </div>
+                        <p class="text-xs font-bold text-obsidian mt-3 pt-3 border-t border-gray-200">— Robel A. • Dire Dawa</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         LEAD CAPTURE STRIP (VIP DROP LIST)
+         ===================================================================== -->
+    <section class="py-12 bg-cobalt text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl">Get First Dibs on Weekly Restocks & Flash Deals</h3>
+                <p class="text-blue-100 text-sm mt-1">Join 2,400+ local sneaker lovers getting early WhatsApp & SMS drop alerts.</p>
+            </div>
+            <form onsubmit="handleVipSubscribe(event)" class="w-full lg:w-auto flex flex-col sm:flex-row gap-2.5">
+                <input type="text" id="vip-contact-input" required placeholder="Enter Phone (09...) or Email" class="px-4 py-3.5 rounded-street bg-white text-obsidian placeholder-gray-400 text-sm font-medium w-full sm:w-72 focus:outline-none focus:ring-2 focus:ring-volt">
+                <button type="submit" class="bg-obsidian hover:bg-gray-900 text-volt font-display font-bold text-sm px-6 py-3.5 rounded-street transition shrink-0">
+                    Join VIP Drop List
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 8: FOOTER WITH STORE LOCATION & DIRECT CONTACT
+         ===================================================================== -->
+    <footer class="bg-obsidian text-gray-300 pt-16 pb-24 lg:pb-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Brand Bio -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 bg-cobalt text-white rounded-street flex items-center justify-center font-display font-extrabold text-lg">
+                            S<span class="text-volt">.</span>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white tracking-tight">PAI BRAND SHOES</span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Accessible Street-Luxe footwear. Authentic brand sneakers and Brana heritage leather shoes at suitable prices built for everyday hustle.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://wa.me/0938583866" target="_blank" aria-label="WhatsApp" class="w-9 h-9 rounded-street bg-white/10 hover:bg-volt hover:text-obsidian flex items-center justify-center transition">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </a>
+                        <a href="tel:0938583866" aria-label="Call Us" class="w-9 h-9 rounded-street bg-white/10 hover:bg-cobalt hover:text-white flex items-center justify-center transition">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#trending" aria-label="Instagram" class="w-9 h-9 rounded-street bg-white/10 hover:bg-coral hover:text-white flex items-center justify-center transition">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#trending" onclick="filterByCategory('All')" class="hover:text-volt transition">Shop All Brand Shoes</a></li>
+                        <li><a href="#trending" onclick="filterByCategory('Running & Sport')" class="hover:text-volt transition">New Arrivals</a></li>
+                        <li><a href="#trending" onclick="filterByCategory('Deals')" class="hover:text-volt transition">Flash Deals & Discounts</a></li>
+                        <li><a href="#trending" onclick="filterByBrand('Brana Leather')" class="hover:text-volt transition">The Brana Origin Leather</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Care & Size Guide -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Customer Support</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="openSizeGuideModal()" class="hover:text-volt transition text-left">Interactive EU / US / UK Size Guide</button></li>
+                        <li><button onclick="showToast('Same-day delivery in Dire Dawa; 24-48h nationwide via express courier.')" class="hover:text-volt transition text-left">Delivery & Dispatch Info</button></li>
+                        <li><button onclick="showToast('Easy 48-hour size exchange guarantee on all unworn pairs!')" class="hover:text-volt transition text-left">48-Hour Size Exchange Policy</button></li>
+                        <li><a href="https://wa.me/251923202438?text=Hi%20PAI%20BRAND%20SHOES,%20I%20need%20help%20choosing%20my%20shoe%20size." target="_blank" class="hover:text-volt transition">Ask Sizing on WhatsApp</a></li>
+                    </ul>
+                </div>
+
+                <!-- Store Location & Direct Contact -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Visit Our Store</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-volt shrink-0 mt-1"></i>
+                            <span>
+                                <strong class="text-white block">Dire Dawa Flagship:</strong>
+                                ድሬዳዋ ታይዋን   ገበያ ማዕከል<br>
+                                <span class="text-xs text-gray-400">(Dire Dawa TAIWAN Gebeya Center)</span>
+                            </span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone-call" class="w-4 h-4 text-cobalt shrink-0"></i>
+                            <a href="tel:0938583866" class="text-white font-bold hover:text-volt transition">0938583866</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-gray-400 shrink-0"></i>
+                            <span class="text-xs text-gray-400">Mon – Sun: 8:30 AM – 8:30 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>© 2026 PAI BRAND SHOES. All rights reserved.</p>
+                <p>Cash on Delivery • Telebirr • CBE Birr • Direct WhatsApp Checkout</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         STICKY MOBILE BOTTOM "BUY / WHATSAPP" BAR (Crucial for 75%+ Mobile Users)
+         ===================================================================== -->
+    <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-2.5 flex items-center gap-2.5 shadow-[0_-8px_20px_rgba(0,0,0,0.06)]">
+        <a href="#trending" class="flex-1 bg-obsidian text-white font-display font-bold text-xs py-3 px-3 rounded-street flex items-center justify-center gap-1.5">
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-volt"></i>
+            <span>Browse Kicks</span>
+        </a>
+        <a href="https://wa.me/251923202438?text=Hello%20SEYA%20BRAND%20SHOES!%20I%20would%20like%20to%20order%20shoes." target="_blank" class="flex-1 bg-[#25D366] text-obsidian font-display font-extrabold text-xs py-3 px-3 rounded-street flex items-center justify-center gap-1.5">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>WhatsApp Order</span>
+        </a>
+    </div>
+
+    <!-- =====================================================================
+         SLIDE-OVER SHOPPING BAG & DIRECT WHATSAPP CHECKOUT DRAWER
+         ===================================================================== -->
+    <div id="cart-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-obsidian/60 backdrop-blur-xs transition-opacity">
+        <div id="cart-drawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between">
+            <!-- Drawer Header -->
+            <div class="p-5 border-b border-gray-200 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-cobalt"></i>
+                    <h3 class="font-display font-extrabold text-lg text-obsidian">Your PAI Bag</h3>
+                </div>
+                <button id="close-cart-btn" class="p-2 rounded-street hover:bg-gray-100 text-gray-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Drawer Footer -->
+            <div class="p-5 border-t border-gray-200 bg-alabaster space-y-3">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-gray-600">Subtotal</span>
+                    <span id="cart-subtotal" class="font-display font-extrabold text-xl text-obsidian">0 ETB</span>
+                </div>
+                <button onclick="checkoutViaWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-obsidian font-display font-extrabold text-sm py-3.5 px-4 rounded-street flex items-center justify-center gap-2 shadow-md transition">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Complete Order via WhatsApp (0938583866)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         INTERACTIVE SIZE GUIDE MODAL
+         ===================================================================== -->
+    <div id="size-guide-modal" class="hidden fixed inset-0 z-50 bg-obsidian/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-street max-w-lg w-full p-6 shadow-2xl border border-gray-200">
+            <div class="flex items-center justify-between pb-3 border-b border-gray-200">
+                <h3 class="font-display font-extrabold text-xl text-obsidian">PAI Universal Shoe Size Chart</h3>
+                <button onclick="closeSizeGuideModal()" class="p-1.5 rounded-street hover:bg-gray-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-gray-600 mt-3 mb-4">Measure your heel-to-toe length in centimeters (CM) against a wall for the cleanest fit.</p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm text-left border border-gray-200 rounded-street overflow-hidden">
+                    <thead class="bg-obsidian text-white font-display">
+                        <tr>
+                            <th class="py-2.5 px-3">EU</th>
+                            <th class="py-2.5 px-3">US Men</th>
+                            <th class="py-2.5 px-3">US Women</th>
+                            <th class="py-2.5 px-3">UK</th>
+                            <th class="py-2.5 px-3">Foot (CM)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr><td class="py-2 px-3 font-bold">39</td><td class="py-2 px-3">6.5</td><td class="py-2 px-3">8</td><td class="py-2 px-3">6</td><td class="py-2 px-3">24.5 cm</td></tr>
+                        <tr class="bg-alabaster"><td class="py-2 px-3 font-bold">40</td><td class="py-2 px-3">7</td><td class="py-2 px-3">8.5</td><td class="py-2 px-3">6.5</td><td class="py-2 px-3">25.0 cm</td></tr>
+                        <tr><td class="py-2 px-3 font-bold">41</td><td class="py-2 px-3">8</td><td class="py-2 px-3">9.5</td><td class="py-2 px-3">7</td><td class="py-2 px-3">26.0 cm</td></tr>
+                        <tr class="bg-alabaster"><td class="py-2 px-3 font-bold">42</td><td class="py-2 px-3">8.5</td><td class="py-2 px-3">10</td><td class="py-2 px-3">7.5</td><td class="py-2 px-3">26.5 cm</td></tr>
+                        <tr><td class="py-2 px-3 font-bold">43</td><td class="py-2 px-3">9.5</td><td class="py-2 px-3">11</td><td class="py-2 px-3">8.5</td><td class="py-2 px-3">27.5 cm</td></tr>
+                        <tr class="bg-alabaster"><td class="py-2 px-3 font-bold">44</td><td class="py-2 px-3">10</td><td class="py-2 px-3">11.5</td><td class="py-2 px-3">9</td><td class="py-2 px-3">28.0 cm</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-5 flex justify-end">
+                <button onclick="closeSizeGuideModal()" class="bg-obsidian text-white text-xs font-bold px-5 py-2.5 rounded-street hover:bg-cobalt transition">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification Box (Replaces alert) -->
+    <div id="toast-box" class="fixed top-20 right-4 z-50 transform translate-x-[120%] transition-transform duration-300 bg-obsidian text-white px-4 py-3 rounded-street shadow-xl border border-white/15 flex items-center gap-2.5 text-sm font-medium max-w-xs">
+        <i data-lucide="check-circle" class="w-4 h-4 text-volt shrink-0"></i>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: 3D SNEAKER ENGINE + STOREFRONT STATE & INTERACTIVITY
+         ===================================================================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        /* -------------------------------------------------------------------
+           1. PRODUCT CATALOG DATA (8 Trending Brand Shoes with Hover-Swap)
+           ------------------------------------------------------------------- */
+        const products = [
+            {
+                id: 1,
+                name: "Nike Dunk Low Retro 'Panda'",
+                brand: "Nike",
+                category: "Streetwear Classics",
+                isDeal: true,
+                price: 3600,
+                originalPrice: 4900,
+                sizes: ["EU 40", "EU 41", "EU 42", "EU 43"],
+                imgPrimary: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=700&q=80",
+                imgHover: "https://images.unsplash.com/photo-1597045566677-8cf032ed6634?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 2,
+                name: "Air Jordan 1 Low 'University Blue'",
+                brand: "Jordan",
+                category: "Streetwear Classics",
+                isDeal: true,
+                price: 3950,
+                originalPrice: 5400,
+                sizes: ["EU 41", "EU 42", "EU 43", "EU 44"],
+                imgPrimary: "https://images.unsplash.com/photo-1584735175315-9d5df23860e6?auto=format&fit=crop&w=700&q=80",
+                imgHover: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 3,
+                name: "Adidas Ultraboost Light Runner",
+                brand: "Adidas",
+                category: "Running & Sport",
+                isDeal: false,
+                price: 3400,
+                originalPrice: 4500,
+                sizes: ["EU 39", "EU 40", "EU 41", "EU 42"],
+                imgPrimary: "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?auto=format&fit=crop&w=700&q=80",
+                imgHover: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 4,
+                name: "New Balance 550 'White Green'",
+                brand: "New Balance",
+                category: "Everyday Casual",
+                isDeal: true,
+                price: 3550,
+                originalPrice: 4700,
+                sizes: ["EU 39", "EU 40", "EU 42", "EU 43"],
+                imgPrimary: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=700&q=80",
+                imgHover: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 5,
+                name: "Brana Origin Heritage Derby",
+                brand: "Brana Leather",
+                category: "Formal/Smart",
+                isDeal: false,
+                price: 3200,
+                originalPrice: 4200,
+                sizes: ["EU 40", "EU 41", "EU 42", "EU 43", "EU 44"],
+                imgPrimary: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=700&q=80",
+                imgHover: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 6,
+                name: "Nike Air Force 1 '07 Triple White",
+                brand: "Nike",
+                category: "Everyday Casual",
+                isDeal: true,
+                price: 3150,
+                originalPrice: 4300,
+                sizes: ["EU 38", "EU 39", "EU 40", "EU 41", "EU 42", "EU 43"],
+                imgPrimary: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=700&q=80",
+                imgHover: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 7,
+                name: "Adidas Samba OG 'Cloud White'",
+                brand: "Adidas",
+                category: "Streetwear Classics",
+                isDeal: false,
+                price: 3300,
+                originalPrice: 4400,
+                sizes: ["EU 39", "EU 40", "EU 41", "EU 42"],
+                imgPrimary: "https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=700&q=80",
+                imgHover: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 8,
+                name: "Nike Zoom Pegasus 40 Road",
+                brand: "Nike",
+                category: "Running & Sport",
+                isDeal: true,
+                price: 3450,
+                originalPrice: 4850,
+                sizes: ["EU 40", "EU 41", "EU 42", "EU 43"],
+                imgPrimary: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",
+                imgHover: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        let cart = [];
+        let selectedSizes = {}; // Tracks chosen size per product ID
+        let currentCategory = 'All';
+        let currentBrand = null;
+        let searchQuery = '';
+
+        /* -------------------------------------------------------------------
+           2. RENDER PRODUCTS GRID WITH HOVER-SWAP & INTERACTIVE SIZES
+           ------------------------------------------------------------------- */
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-search-state');
+            const filterLabel = document.getElementById('active-filter-label');
+
+            const filtered = products.filter(item => {
+                const matchesCat = currentCategory === 'All' 
+                    || (currentCategory === 'Deals' && item.isDeal) 
+                    || item.category === currentCategory;
+                const matchesBrand = !currentBrand || item.brand.toLowerCase() === currentBrand.toLowerCase();
+                const matchesQuery = !searchQuery 
+                    || item.name.toLowerCase().includes(searchQuery) 
+                    || item.brand.toLowerCase().includes(searchQuery)
+                    || item.category.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesBrand && matchesQuery;
+            });
+
+            // Update status label
+            let labelText = currentBrand ? `${currentBrand}` : currentCategory;
+            if (searchQuery) labelText += ` • "${searchQuery}"`;
+            filterLabel.innerHTML = `Showing: <strong class="text-obsidian">${labelText} (${filtered.length})</strong>`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                const discountPct = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+                const activeSize = selectedSizes[product.id] || product.sizes[1] || product.sizes[0];
+
+                return `
+                <div class="product-card bg-white rounded-street border border-gray-200/90 overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <!-- Image Container with Hover Swap -->
+                        <div class="relative aspect-[4/3] bg-gray-100 overflow-hidden">
+                            <img src="${product.imgPrimary}" 
+                                 onerror="this.src='https://placehold.co/600x450/F8F9FA/121212?text=${encodeURIComponent(product.name)}'" 
+                                 alt="${product.name}" 
+                                 class="w-full h-full object-cover">
+                            <img src="${product.imgHover}" 
+                                 onerror="this.style.display='none'" 
+                                 alt="${product.name} alternate angle" 
+                                 class="product-img-secondary absolute inset-0 w-full h-full object-cover">
+                            
+                            <!-- Savings Badge -->
+                            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                                <span class="bg-coral text-white text-[11px] font-extrabold px-2 py-0.5 rounded-[4px] shadow-xs">
+                                    -${discountPct}%
+                                </span>
+                                ${product.brand === 'Brana Leather' ? `<span class="bg-amber-900 text-amber-200 text-[10px] font-bold px-2 py-0.5 rounded-[4px]">BRANA</span>` : ''}
+                            </div>
+
+                            <!-- Wishlist Quick Heart -->
+                            <button onclick="toggleWishlist(this)" aria-label="Save item" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-obsidian flex items-center justify-center shadow-xs transition">
+                                <i data-lucide="heart" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Product Details -->
+                        <div class="p-4">
+                            <div class="flex items-center justify-between text-xs text-gray-500 font-semibold mb-1">
+                                <span class="uppercase tracking-wider text-cobalt">${product.brand}</span>
+                                <span>${product.category}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-obsidian leading-snug line-clamp-1" title="${product.name}">
+                                ${product.name}
+                            </h3>
+
+                            <!-- Price + Strikethrough Retail Price -->
+                            <div class="flex items-baseline gap-2 mt-2">
+                                <span class="font-display font-extrabold text-lg text-obsidian">${product.price.toLocaleString()} ETB</span>
+                                <span class="text-xs text-gray-400 line-through">${product.originalPrice.toLocaleString()} ETB</span>
+                            </div>
+
+                            <!-- Available Sizes Interactive Pills -->
+                            <div class="mt-3 pt-3 border-t border-gray-100">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-semibold text-gray-500">Select Size:</span>
+                                    <button onclick="openSizeGuideModal()" class="text-[11px] font-bold text-cobalt hover:underline">Size Guide</button>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${product.sizes.map(sz => `
+                                        <button onclick="selectProductSize(${product.id}, '${sz}')" 
+                                                class="px-2 py-1 text-[11px] font-bold rounded-[4px] border transition ${activeSize === sz ? 'bg-obsidian text-white border-obsidian' : 'bg-alabaster text-gray-700 border-gray-200 hover:border-obsidian'}">
+                                            ${sz}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions: Add to Bag & Direct WhatsApp -->
+                    <div class="px-4 pb-4 pt-1 flex items-center gap-2">
+                        <button onclick="addToCart(${product.id})" class="flex-1 bg-obsidian hover:bg-cobalt text-white font-display font-bold text-xs py-2.5 px-3 rounded-street transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                            <span>Add to Bag</span>
+                        </button>
+                        <button onclick="orderSingleViaWhatsApp(${product.id})" title="Order Directly on WhatsApp" class="bg-[#25D366]/15 hover:bg-[#25D366] text-obsidian border border-[#25D366]/40 p-2.5 rounded-street transition">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        /* -------------------------------------------------------------------
+           3. FILTERING, SEARCH & CART ACTIONS
+           ------------------------------------------------------------------- */
+        function filterByCategory(cat) {
+            currentCategory = cat;
+            currentBrand = null;
+            
+            // Update category tile visual states
+            document.querySelectorAll('.cat-tile').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.add('bg-obsidian', 'text-white', 'border-2', 'border-obsidian');
+                    btn.classList.remove('bg-alabaster', 'border-gray-200');
+                } else {
+                    btn.classList.remove('bg-obsidian', 'text-white', 'border-2', 'border-obsidian');
+                    btn.classList.add('bg-alabaster', 'border-gray-200');
+                }
+            });
+            renderProducts();
+        }
+
+        function filterByBrand(brand) {
+            currentBrand = (currentBrand === brand) ? null : brand;
+            currentCategory = 'All';
+            renderProducts();
+        }
+
+        function selectProductSize(productId, size) {
+            selectedSizes[productId] = size;
+            renderProducts();
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const chosenSize = selectedSizes[productId] || product.sizes[1] || product.sizes[0];
+            
+            const existing = cart.find(c => c.id === productId && c.size === chosenSize);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    size: chosenSize,
+                    img: product.imgPrimary,
+                    qty: 1
+                });
+            }
+            updateCartUI();
+            showToast(`Added ${product.name} (${chosenSize}) to bag!`);
+        }
+
+        function addFeaturedToCart() {
+            const existing = cart.find(c => c.id === 999);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: 999,
+                    name: "SEYA AeroCourt Low '26 (3D Edition)",
+                    price: 3450,
+                    size: "EU 42",
+                    img: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=400&q=80",
+                    qty: 1
+                });
+            }
+            updateCartUI();
+            showToast("Added SEYA AeroCourt Low '26 to your bag!");
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const container = document.getElementById('cart-items-container');
+            const subtotalEl = document.getElementById('cart-subtotal');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            countEl.textContent = totalQty;
+            subtotalEl.textContent = `${subtotal.toLocaleString()} ETB`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 text-gray-300 mx-auto mb-3"></i>
+                        <p class="font-display font-bold text-gray-700">Your SEYA bag is empty</p>
+                        <p class="text-xs text-gray-400 mt-1">Pick your size on any sneaker to get started.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="flex items-center gap-3.5 bg-alabaster p-3 rounded-street border border-gray-200">
+                        <img src="${item.img}" alt="${item.name}" class="w-16 h-16 object-cover rounded-[6px] bg-white">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-display font-bold text-sm text-obsidian truncate">${item.name}</h4>
+                            <p class="text-xs text-gray-500 mt-0.5">Size: <strong class="text-obsidian">${item.size}</strong> • Qty: ${item.qty}</p>
+                            <p class="font-display font-extrabold text-sm text-cobalt mt-1">${(item.price * item.qty).toLocaleString()} ETB</p>
+                        </div>
+                        <button onclick="removeFromCart(${idx})" aria-label="Remove item" class="p-1.5 text-gray-400 hover:text-coral transition">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function orderSingleViaWhatsApp(productId) {
+            const product = products.find(p => p.id === productId);
+            const chosenSize = selectedSizes[productId] || product.sizes[1] || product.sizes[0];
+            const msg = `Hello SEYA BRAND SHOES! I want to order:\n• ${product.name}\n• Size: ${chosenSize}\n• Price: ${product.price.toLocaleString()} ETB\nIs this available for delivery?`;
+            window.open(`https://wa.me/251923202438?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function checkoutViaWhatsApp() {
+            if (cart.length === 0) {
+                showToast("Add at least one pair of shoes to your bag first!");
+                return;
+            }
+            const lines = cart.map(item => `• ${item.name} (${item.size}) x${item.qty} = ${(item.price * item.qty).toLocaleString()} ETB`).join('\n');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const msg = `Hello PAI BRAND SHOES! I'd like to place an order:\n\n${lines}\n\nTotal: ${total.toLocaleString()} ETB\nPlease confirm availability & delivery.`;
+            window.open(`https://wa.me/0938583866?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        /* -------------------------------------------------------------------
+           4. UI HELPERS (Toast, Modals, Drawers, Search Listeners)
+           ------------------------------------------------------------------- */
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-x-[120%]');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('translate-x-[120%]');
+            }, 3200);
+        }
+
+        function toggleWishlist(btn) {
+            btn.classList.toggle('text-coral');
+            document.getElementById('wishlist-badge').classList.remove('hidden');
+            showToast("Updated your SEYA Wishlist!");
+        }
+
+        function openSizeGuideModal() {
+            document.getElementById('size-guide-modal').classList.remove('hidden');
+        }
+        function closeSizeGuideModal() {
+            document.getElementById('size-guide-modal').classList.add('hidden');
+        }
+
+        function handleVipSubscribe(e) {
+            e.preventDefault();
+            const val = document.getElementById('vip-contact-input').value.trim();
+            if (!val) return;
+            document.getElementById('vip-contact-input').value = '';
+            showToast(`You're on the SEYA VIP Drop List (${val})!`);
+        }
+
+        // Event Listeners for Mobile Menu, Search, and Cart Drawer
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.getElementById('mobile-search-toggle').addEventListener('click', () => {
+            document.getElementById('mobile-search-bar').classList.toggle('hidden');
+        });
+
+        ['live-search-input', 'mobile-search-input'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', (e) => {
+                    searchQuery = e.target.value.toLowerCase().trim();
+                    renderProducts();
+                });
+            }
+        });
+
+        document.getElementById('cart-btn').addEventListener('click', () => {
+            document.getElementById('cart-drawer-backdrop').classList.remove('hidden');
+        });
+        document.getElementById('close-cart-btn').addEventListener('click', () => {
+            document.getElementById('cart-drawer-backdrop').classList.add('hidden');
+        });
+        document.getElementById('cart-drawer-backdrop').addEventListener('click', (e) => {
+            if (e.target.id === 'cart-drawer-backdrop') {
+                document.getElementById('cart-drawer-backdrop').classList.add('hidden');
+            }
+        });
+
+        /* -------------------------------------------------------------------
+           5. THREE.JS INTERACTIVE 3D SNEAKER ENGINE (Hero Section)
+           ------------------------------------------------------------------- */
+        let sneakerAccentMat, sneakerSwooshMat, sneakerGroup;
+
+        function setSneakerColorway(theme) {
+            if (!sneakerAccentMat || !sneakerSwooshMat) return;
+            const palettes = {
+                cobalt: { main: 0x2563EB, accent: 0x84CC16 },
+                volt: { main: 0x84CC16, accent: 0x121212 },
+                coral: { main: 0xEF4444, accent: 0x121212 },
+                obsidian: { main: 0x18181B, accent: 0x84CC16 }
+            };
+            const chosen = palettes[theme] || palettes.cobalt;
+            sneakerAccentMat.color.setHex(chosen.main);
+            sneakerSwooshMat.color.setHex(chosen.accent);
+        }
+
+        function init3DSneaker() {
+            const container = document.getElementById('hero-3d-container');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(38, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(0, 1.3, 6.2);
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Studio Lighting Setup
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+            scene.add(ambientLight);
+
+            const keyLight = new THREE.DirectionalLight(0xffffff, 0.9);
+            keyLight.position.set(5, 8, 6);
+            scene.add(keyLight);
+
+            const rimLight = new THREE.DirectionalLight(0x2563EB, 0.55);
+            rimLight.position.set(-6, 3, -4);
+            scene.add(rimLight);
+
+            // Construct Stylish Low-Top 3D Sneaker Sculpture
+            sneakerGroup = new THREE.Group();
+
+            const soleMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35, metalness: 0.05 });
+            const outsoleMat = new THREE.MeshStandardMaterial({ color: 0x121212, roughness: 0.6 });
+            const upperWhiteMat = new THREE.MeshStandardMaterial({ color: 0xf4f5f7, roughness: 0.45 });
+            sneakerAccentMat = new THREE.MeshStandardMaterial({ color: 0x2563EB, roughness: 0.35, metalness: 0.1 });
+            sneakerSwooshMat = new THREE.MeshStandardMaterial({ color: 0x84CC16, roughness: 0.3, metalness: 0.15 });
+
+            // Midsole & Outsole Base
+            const midsoleGeo = new THREE.BoxGeometry(3.4, 0.38, 1.32);
+            const midsole = new THREE.Mesh(midsoleGeo, soleMat);
+            midsole.position.set(0, -0.55, 0);
+            sneakerGroup.add(midsole);
+
+            const outsoleGeo = new THREE.BoxGeometry(3.44, 0.12, 1.35);
+            const outsole = new THREE.Mesh(outsoleGeo, outsoleMat);
+            outsole.position.set(0, -0.78, 0);
+            sneakerGroup.add(outsole);
+
+            // Toe Box
+            const toeGeo = new THREE.CylinderGeometry(0.62, 0.65, 1.35, 24);
+            toeGeo.rotateZ(Math.PI / 2);
+            const toeBox = new THREE.Mesh(toeGeo, upperWhiteMat);
+            toeBox.scale.set(0.65, 1, 0.98);
+            toeBox.position.set(1.02, -0.18, 0);
+            sneakerGroup.add(toeBox);
+
+            // Toe Mudguard Overlay
+            const mudguardGeo = new THREE.CylinderGeometry(0.65, 0.67, 0.65, 24);
+            mudguardGeo.rotateZ(Math.PI / 2);
+            const mudguard = new THREE.Mesh(mudguardGeo, sneakerAccentMat);
+            mudguard.scale.set(0.68, 1, 1.01);
+            mudguard.position.set(1.28, -0.2, 0);
+            sneakerGroup.add(mudguard);
+
+            // Mid-Foot Quarter Panel
+            const quarterGeo = new THREE.BoxGeometry(1.75, 0.85, 1.24);
+            const quarter = new THREE.Mesh(quarterGeo, upperWhiteMat);
+            quarter.position.set(-0.15, -0.02, 0);
+            sneakerGroup.add(quarter);
+
+            // Heel Counter & Ankle Collar
+            const heelGeo = new THREE.BoxGeometry(0.95, 1.15, 1.28);
+            const heel = new THREE.Mesh(heelGeo, sneakerAccentMat);
+            heel.position.set(-1.18, 0.12, 0);
+            sneakerGroup.add(heel);
+
+            // Padded Collar Ring
+            const collarGeo = new THREE.TorusGeometry(0.56, 0.16, 16, 32);
+            collarGeo.rotateX(Math.PI / 2);
+            const collar = new THREE.Mesh(collarGeo, outsoleMat);
+            collar.scale.set(1.25, 0.95, 1);
+            collar.position.set(-0.92, 0.68, 0);
+            sneakerGroup.add(collar);
+
+            // Sneaker Tongue
+            const tongueGeo = new THREE.BoxGeometry(0.55, 0.85, 0.72);
+            const tongue = new THREE.Mesh(tongueGeo, upperWhiteMat);
+            tongue.rotation.z = -0.38;
+            tongue.position.set(-0.22, 0.56, 0);
+            sneakerGroup.add(tongue);
+
+            // Dynamic Side Speed Stripe / Emblem (Both Sides)
+            [-0.64, 0.64].forEach(zPos => {
+                const stripeGeo = new THREE.BoxGeometry(1.85, 0.22, 0.06);
+                const stripe = new THREE.Mesh(stripeGeo, sneakerSwooshMat);
+                stripe.rotation.z = 0.22;
+                stripe.position.set(-0.12, -0.05, zPos);
+                sneakerGroup.add(stripe);
+            });
+
+            // 4 Crisp Laces
+            for (let i = 0; i < 4; i++) {
+                const laceGeo = new THREE.CylinderGeometry(0.045, 0.045, 0.78, 12);
+                laceGeo.rotateX(Math.PI / 2);
+                const lace = new THREE.Mesh(laceGeo, soleMat);
+                lace.position.set(0.08 + i * 0.22, 0.36 - i * 0.09, 0);
+                sneakerGroup.add(lace);
+            }
+
+            // Floating Orbit Accent Ring beneath Sneaker
+            const ringGeo = new THREE.RingGeometry(1.9, 1.98, 64);
+            ringGeo.rotateX(-Math.PI / 2);
+            const ringMat = new THREE.MeshBasicMaterial({ color: 0x2563EB, side: THREE.DoubleSide, transparent: true, opacity: 0.28 });
+            const orbitRing = new THREE.Mesh(ringGeo, ringMat);
+            orbitRing.position.set(0, -1.05, 0);
+            sneakerGroup.add(orbitRing);
+
+            sneakerGroup.rotation.set(0.18, -0.55, 0.08);
+            scene.add(sneakerGroup);
+
+            // Interactive Drag-to-Rotate (Mouse & Touch)
+            let isDragging = false;
+            let prevX = 0;
+            let prevY = 0;
+            let targetRotY = -0.55;
+            let targetRotX = 0.18;
+
+            const onPointerDown = (clientX, clientY) => {
+                isDragging = true;
+                prevX = clientX;
+                prevY = clientY;
+            };
+            const onPointerMove = (clientX, clientY) => {
+                if (!isDragging) return;
+                const deltaX = clientX - prevX;
+                const deltaY = clientY - prevY;
+                targetRotY += deltaX * 0.012;
+                targetRotX = Math.max(-0.5, Math.min(0.6, targetRotX + deltaY * 0.008));
+                prevX = clientX;
+                prevY = clientY;
+            };
+            const onPointerUp = () => { isDragging = false; };
+
+            container.addEventListener('mousedown', e => onPointerDown(e.clientX, e.clientY));
+            window.addEventListener('mousemove', e => onPointerMove(e.clientX, e.clientY));
+            window.addEventListener('mouseup', onPointerUp);
+
+            container.addEventListener('touchstart', e => {
+                if (e.touches.length === 1) onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            container.addEventListener('touchmove', e => {
+                if (e.touches.length === 1) onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            container.addEventListener('touchend', onPointerUp);
+
+            // Responsive Resize Handler
+            window.addEventListener('resize', () => {
+                if (!container) return;
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            // Smooth Animation Loop
+            let clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsed = clock.getElapsedTime();
+
+                if (!isDragging) {
+                    targetRotY += 0.006; // Gentle showroom spin
+                }
+
+                sneakerGroup.rotation.y += (targetRotY - sneakerGroup.rotation.y) * 0.1;
+                sneakerGroup.rotation.x += (targetRotX - sneakerGroup.rotation.x) * 0.1;
+                sneakerGroup.position.y = Math.sin(elapsed * 2) * 0.09; // Subtle levitation
+
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        // Start Storefront & 3D Scene on Window Load
+        window.onload = function () {
+            renderProducts();
+            updateCartUI();
+            init3DSneaker();
+        };
+    </script>
+</body>
+</html>
